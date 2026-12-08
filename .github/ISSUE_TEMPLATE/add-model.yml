@@ -1,0 +1,125 @@
+name: モデル追加申請
+description: 国産LLMデータベースへの新規掲載・修正を申請する
+title: "[追加申請] "
+labels: ["追加申請"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        日本新聞 国産LLMデータベースへの掲載申請ありがとうございます。
+        各項目は、開発元公式ページや Hugging Face のモデルページなど**一次情報のURL**を根拠としてご記入ください。
+        確認できない項目は空欄で構いません（編集部で確認し、取れない項目は「—」として掲載します）。
+  - type: input
+    id: name
+    attributes:
+      label: モデル名
+      placeholder: "例：Swallow-7b-instruct-hf"
+    validations:
+      required: true
+  - type: input
+    id: series_name
+    attributes:
+      label: シリーズ名
+      placeholder: "例：Swallow"
+  - type: input
+    id: series_url
+    attributes:
+      label: シリーズのURL
+      placeholder: "https://"
+  - type: input
+    id: developer_name
+    attributes:
+      label: 開発元（企業・大学・団体名）
+      placeholder: "例：TokyoTech-LLM"
+    validations:
+      required: true
+  - type: input
+    id: developer_url
+    attributes:
+      label: 開発元のURL
+      placeholder: "https://"
+  - type: input
+    id: prefecture
+    attributes:
+      label: 所在地（本社の都道府県）
+      placeholder: "例：東京都"
+  - type: input
+    id: year
+    attributes:
+      label: リリース年
+      placeholder: "例：2023"
+  - type: checkboxes
+    id: modalities
+    attributes:
+      label: 対応モーダル
+      options:
+        - label: テキスト
+        - label: 画像
+        - label: 音声
+        - label: 動画
+  - type: input
+    id: production_url
+    attributes:
+      label: プロダクションURL（実際に使えるサービスのURL）
+      placeholder: "https://"
+  - type: input
+    id: hf_url
+    attributes:
+      label: Hugging Faceリンク
+      placeholder: "https://huggingface.co/…"
+  - type: input
+    id: params_total
+    attributes:
+      label: 総パラメータ数
+      placeholder: "例：7B / 13B / 15M"
+  - type: input
+    id: params_active
+    attributes:
+      label: アクティブパラメータ数（MoEモデルのみ）
+      placeholder: "例：1.3B（MoEでない場合は空欄）"
+  - type: input
+    id: context_length
+    attributes:
+      label: コンテキスト長
+      placeholder: "例：4,096トークン"
+  - type: input
+    id: license
+    attributes:
+      label: ライセンス
+      placeholder: "例：Apache License 2.0 / MIT License"
+  - type: dropdown
+    id: training_method
+    attributes:
+      label: 学習方法
+      options:
+        - フルスクラッチ
+        - 継続学習
+        - ファインチューニング
+        - 不明
+  - type: input
+    id: logo_url
+    attributes:
+      label: ロゴ画像のURL（あれば）
+      placeholder: "https://"
+  - type: textarea
+    id: sources
+    attributes:
+      label: 根拠となる一次情報のURL（必須）
+      description: 開発元公式ページ、Hugging Faceのモデルページ、公式プレスリリースなど。項目ごとにどのURLで確認したか分かるように書いてください。
+      placeholder: |
+        パラメータ数・コンテキスト長・ライセンス: https://huggingface.co/…
+        リリース年: https://…
+    validations:
+      required: true
+  - type: checkboxes
+    id: relation
+    attributes:
+      label: 編集部との関係
+      description: 該当する場合はチェックしてください（掲載可否には影響しません。開示のため表示します）。
+      options:
+        - label: 申請者（開発元）は日本新聞編集部の関係団体である
+  - type: textarea
+    id: notes
+    attributes:
+      label: 備考
+      description: その他、編集部への連絡事項があればご記入ください。
