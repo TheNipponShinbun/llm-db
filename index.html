@@ -27,41 +27,19 @@ padding: 15px;
 background-color: #fff;
 box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
-.menubox>nav>ul {
-display: flex;
-flex-direction: row;
-gap: 10px;
-padding: 10px;
-}
-.menubox ul {
-list-style: none;
-padding: 0;
-margin: 0;
-}
-.menubox ul li {
-display: inline;
-}
-.menubox ul li a {
-text-decoration: none;
-color: #333;
-font-weight: 800;
-font-size: 15px;
-}
-.mob-mix1 {
+.header-right {
 display: flex;
 align-items: center;
-gap: 10px;
+gap: 14px;
 }
-.loginbtn {
-font-size: 12.5px;
-color: #333;
-text-decoration: none;
-font-weight: 700;
+.header-right>a.header-logo {
+display: block;
+line-height: 0;
 }
-.registerbtnbox {
-display: flex;
-gap: 10px;
-align-items: center;
+.header-right>a.header-logo>img {
+height: 45px;
+width: auto;
+display: block;
 }
 .registerbtn {
 background-color: #d7003a;
@@ -73,38 +51,6 @@ border-radius: 5px;
 font-weight: 700;
 letter-spacing: 1.01px;
 white-space: nowrap;
-}
-.hamburger {
-display: none;
-flex-direction: column;
-cursor: pointer;
-outline: none;
-border: none;
-background: none;
-padding: 0;
-}
-.hamburger .bar {
-width: 24px;
-height: 2px;
-background-color: #333;
-margin: 3.7px 0;
-transition: 0.4s;
-}
-.topicinbox {
-display: flex;
-flex-wrap: wrap;
-gap: 10px;
-padding: 10px;
-background-color: #fff;
-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-}
-.topicbox>div>a {
-text-decoration: none;
-color: #333;
-font-weight: 600;
-font-size: 14px;
-padding: 5px 10px;
-border-radius: 5px;
 }
 .mainbox {
 background-color: #fff;
@@ -143,32 +89,11 @@ align-items: center;
 gap: 14px;
 min-width: 0;
 }
-.header-left>a {
-display: block;
-line-height: 0;
-}
-.header-left>a>img {
-height: 45px;
-width: auto;
-margin-left: 10px;
-display: block;
-}
 .db-title {
 font-size: 20px;
 font-weight: 800;
 color: #333;
 margin: 0;
-white-space: nowrap;
-}
-.apply-box {
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 3px;
-}
-.apply-note {
-font-size: 11px;
-color: #666;
 white-space: nowrap;
 }
 .db-head {
@@ -371,51 +296,11 @@ text-align: center;
 }
 
 @media (max-width: 768px) {
-.menubox ul li a {
-font-weight: 600;
-font-size: 14px;
-}
-.header-left>a>img {
+.header-right>a.header-logo>img {
 height: 30px;
-margin-left: 0;
 }
 .db-title {
 font-size: 16px;
-}
-.topicinbox {
-width: max-content;
-}
-.topicbox {
-border-bottom: #d7993a 2px solid;
-width: 100%;
-overflow-x: auto;
-}
-.hamburger {
-display: flex;
-}
-.menubox {
-display: none;
-position: absolute;
-top: 60px;
-right: 0;
-background-color: #fff;
-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-width: 100%;
-z-index: 10;
-}
-.menubox ul {
-list-style: none;
-padding: 0;
-margin: 0;
-}
-.menubox[data-active="true"] {
-display: block;
-}
-.loginbtn {
-display: none;
-}
-.apply-note {
-display: none;
 }
 .table-scroll {
 display: none;
@@ -440,50 +325,13 @@ width: 100%;
 
 <header>
 <div class="header-left">
-<a href="https://nippon-np.haruharutv.jp/"><img src="https://nippon-np.haruharutv.jp/a/i/2026-12-07-0001.avif" alt="日本新聞"></a>
 <h1 class="db-title">国産LLMデータベース</h1>
 </div>
-<div class="mob-mix1" id="mob-mix1">
-<div class="menubox" id="menubox">
-<nav>
-<ul>
-<li><a id="todaydate"></a></li>
-<li><a href="https://nippon-np.haruharutv.jp/paper/">日刊誌面ビューアー</a></li>
-<li><a href="https://nippon-np.haruharutv.jp/news">ランキング</a></li>
-<li><a href="https://nippon-np.haruharutv.jp/culture">速報</a></li>
-<li><a href="https://nippon-np.haruharutv.jp/feature">特集</a></li>
-</ul>
-</nav>
-</div>
-<div class="registerbtnbox">
-<div class="apply-box">
+<div class="header-right">
 <a href="https://github.com/TheNipponShinbun/llm-db/issues/new/choose" class="registerbtn" target="_blank" rel="noopener">追加申請</a>
-<span class="apply-note">GitHubアカウントが必要</span>
-</div>
-<a href="https://nippon-np.haruharutv.jp/" class="loginbtn">日本新聞トップ</a>
-</div>
-<div class="humbarmenu" id="humbarmenu">
-<button class="hamburger" aria-label="メニューを開く">
-<span class="bar"></span>
-<span class="bar"></span>
-<span class="bar"></span>
-</button>
-</div>
+<a href="https://nippon-np.haruharutv.jp/" class="header-logo"><img src="https://nippon-np.haruharutv.jp/a/i/2026-12-07-0001.avif" alt="日本新聞"></a>
 </div>
 </header>
-
-<div class="topicbox">
-<div class="topicinbox">
-<a href="https://nippon-np.haruharutv.jp/">トップ</a>
-<a href="https://nippon-np.haruharutv.jp/topic/society">社会・経済</a>
-<a href="https://nippon-np.haruharutv.jp/topic/industry">産業</a>
-<a href="https://nippon-np.haruharutv.jp/topic/culture">文化</a>
-<a href="https://nippon-np.haruharutv.jp/topic/sports">スポーツ</a>
-<a href="https://nippon-np.haruharutv.jp/topic/region">地域</a>
-<a href="https://nippon-np.haruharutv.jp/topic/education">教育</a>
-<a href="https://nippon-np.haruharutv.jp/todaymatsudostation">今日の松戸駅</a>
-</div>
-</div>
 
 <div class="mainbox">
 <div class="db-head">
@@ -578,22 +426,6 @@ width: 100%;
 </div>
 </footer>
 
-<script>
-document.getElementById('humbarmenu').addEventListener('click', function () {
-var menubox = document.getElementById('menubox');
-if (menubox.style.display === 'block') {
-menubox.style.display = 'none';
-} else {
-menubox.style.display = 'block';
-}
-});
-(function () {
-var d = new Date();
-var w = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
-var el = document.getElementById('todaydate');
-if (el) el.textContent = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）";
-})();
-</script>
 <script>
 (function () {
 "use strict";
