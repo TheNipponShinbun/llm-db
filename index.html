@@ -642,7 +642,7 @@ el.addEventListener("change", render);
 });
 initSort();
 
-fetch("data/models.json")
+fetch("data/models.json?t=" + Date.now())
 .then(function (r) {
 if (!r.ok) throw new Error("HTTP " + r.status);
 return r.json();
